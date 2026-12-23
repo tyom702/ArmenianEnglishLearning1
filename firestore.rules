@@ -78,39 +78,6 @@ service cloud.firestore {
         (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
     }
 
-    function isValidAdRequest(data, adId) {
-      return data.keys().hasAll([
-          'id', 'businessName', 'contactEmail', 'headline', 'adText',
-          'placement', 'duration', 'status', 'submittedAt'
-        ]) &&
-        data.keys().hasOnly([
-          'id', 'businessName', 'contactEmail', 'contactPhone', 'headline',
-          'adText', 'callToAction', 'targetUrl', 'imageUrl', 'placement',
-          'duration', 'status', 'price', 'currency', 'adminNotes',
-          'submittedAt', 'reviewedAt', 'paidAt', 'expiresAt', 'submitterUserId'
-        ]) &&
-        data.id is string && data.id == adId && isValidId(data.id) &&
-        data.businessName is string && data.businessName.size() > 0 && data.businessName.size() <= 120 &&
-        data.contactEmail is string && data.contactEmail.size() > 0 && data.contactEmail.size() <= 120 &&
-        (!('contactPhone' in data) || (data.contactPhone is string && data.contactPhone.size() <= 40)) &&
-        data.headline is string && data.headline.size() > 0 && data.headline.size() <= 140 &&
-        data.adText is string && data.adText.size() > 0 && data.adText.size() <= 500 &&
-        (!('callToAction' in data) || (data.callToAction is string && data.callToAction.size() <= 50)) &&
-        (!('targetUrl' in data) || (data.targetUrl is string && data.targetUrl.size() <= 500)) &&
-        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 500)) &&
-        data.placement in ['hero_top', 'sidebar_dashboard', 'lesson_footer', 'quiz_finish'] &&
-        data.duration in ['7_days', '14_days', '30_days', '90_days'] &&
-        data.status in ['pending_review', 'approved', 'active', 'rejected'] &&
-        (!('price' in data) || data.price == null || (data.price is number && data.price >= 0)) &&
-        (!('currency' in data) || (data.currency is string && data.currency.size() <= 10)) &&
-        (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 500)) &&
-        data.submittedAt is string && data.submittedAt.size() > 0 && data.submittedAt.size() <= 64 &&
-        (!('reviewedAt' in data) || (data.reviewedAt is string && data.reviewedAt.size() <= 64)) &&
-        (!('paidAt' in data) || (data.paidAt is string && data.paidAt.size() <= 64)) &&
-        (!('expiresAt' in data) || (data.expiresAt is string && data.expiresAt.size() <= 64)) &&
-        (!('submitterUserId' in data) || (data.submitterUserId is string && data.submitterUserId.size() <= 128));
-    }
-
     // =========================================================================
     // CONNECTION HEALTH CHECK (Read-Only Single Doc)
     // =========================================================================
@@ -164,41 +131,6 @@ service cloud.firestore {
           ]);
         allow delete: if isValidId(userId) && isValidId(progressDoc) && isSuperAdmin();
       }
-    }
-
-    // =========================================================================
-    // SPONSOR AD REQUESTS
-    // =========================================================================
-    match /adRequests/{adId} {
-      allow get: if isValidId(adId) && (
-        existing().status == 'active' ||
-        isSuperAdmin() ||
-        (isSignedIn() && existing().submitterUserId == request.auth.uid)
-      );
-
-      allow list: if isSuperAdmin() ||
-        (existing().status == 'active') ||
-        (isSignedIn() && existing().submitterUserId == request.auth.uid);
-
-      allow create: if isValidId(adId) &&
-        isSignedIn() &&
-        isValidAdRequest(incoming(), adId) &&
-        incoming().status == 'pending_review' &&
-        !('reviewedAt' in incoming()) &&
-        !('paidAt' in incoming()) &&
-        !('expiresAt' in incoming()) &&
-        !('adminNotes' in incoming()) &&
-        (!('submitterUserId' in incoming()) || incoming().submitterUserId == request.auth.uid);
-
-      allow update: if isValidId(adId) &&
-        isSuperAdmin() &&
-        isValidAdRequest(incoming(), adId) &&
-        incoming().id == existing().id &&
-        incoming().diff(existing()).affectedKeys().hasOnly([
-          'status', 'price', 'currency', 'adminNotes', 'reviewedAt', 'paidAt', 'expiresAt'
-        ]);
-
-      allow delete: if isValidId(adId) && isSuperAdmin();
     }
   }
 }

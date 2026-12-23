@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { QuizQuestion, AppLanguage } from '../types';
 import { AudioButton } from './AudioButton';
-import { AdBanner } from './AdBanner';
 import {
   CheckCircle2,
   AlertCircle,
@@ -25,7 +24,6 @@ interface DailyQuizProps {
   speechSpeed: number;
   userXP?: number;
   onAddXP?: (points: number) => void;
-  onOpenAdRequestModal?: () => void;
   onMistake?: (question: QuizQuestion) => void;
   onQuizComplete?: (totalQuestions: number, correctAnswers: number) => void;
 }
@@ -86,7 +84,6 @@ export const DailyQuiz: React.FC<DailyQuizProps> = ({
   speechSpeed,
   userXP = 0,
   onAddXP,
-  onOpenAdRequestModal,
   onMistake,
   onQuizComplete,
 }) => {
@@ -333,13 +330,6 @@ export const DailyQuiz: React.FC<DailyQuizProps> = ({
             </button>
           </div>
         </div>
-
-        {/* Sponsor Reward Ad Banner on Quiz Completion */}
-        <AdBanner
-          placement="quiz_finish"
-          appLang={appLang}
-          onOpenAdRequestModal={onOpenAdRequestModal}
-        />
 
         {/* Detailed Question Review List */}
         <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">

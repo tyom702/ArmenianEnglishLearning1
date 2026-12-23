@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   AppLanguage,
   UserProfile,
-  AdPlacement,
   QuizStats,
   DailyMission,
   ReviewItem,
@@ -29,10 +28,8 @@ import {
   getUserProgress,
   saveUserProgress,
   logoutSession,
-  isOwnerAdmin,
   syncProgressFromFirestore,
 } from './utils/authStorage';
-import { syncAdsFromFirestore } from './utils/adStorage';
 import { applySeoMetadata } from './utils/seo';
 import {
   getOrCreateDailyMissions,
@@ -56,9 +53,6 @@ import { StudentDashboard } from './components/StudentDashboard';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MobileProgressBanner } from './components/MobileProgressBanner';
 import { AppLogo } from './components/AppLogo';
-import { AdBanner } from './components/AdBanner';
-import { AdRequestModal } from './components/AdRequestModal';
-import { AdminAdPortal } from './components/AdminAdPortal';
 import { VocabularyLibrary } from './components/VocabularyLibrary';
 import { ListeningAndPronunciation } from './components/ListeningAndPronunciation';
 import { ReviewSystem } from './components/ReviewSystem';
@@ -75,8 +69,6 @@ import {
   Award,
   Headphones,
   Compass,
-  Megaphone,
-  ShieldCheck,
 } from 'lucide-react';
 
 export default function App() {
@@ -95,25 +87,6 @@ export default function App() {
   });
 
   const [activeTab, setActiveTab] = useState<string>('lessons');
-
-  // Advertising Modals state
-  const [isAdModalOpen, setIsAdModalOpen] = useState<boolean>(false);
-  const [isAdminPortalOpen, setIsAdminPortalOpen] = useState<boolean>(false);
-  const [adModalInitialPlacement, setAdModalInitialPlacement] = useState<AdPlacement>('hero_top');
-
-  const handleOpenAdRequestModal = (placement?: AdPlacement | unknown) => {
-    if (typeof placement === 'string' && ['hero_top', 'sidebar_dashboard', 'lesson_footer', 'quiz_finish'].includes(placement)) {
-      setAdModalInitialPlacement(placement as AdPlacement);
-    } else {
-      setAdModalInitialPlacement('hero_top');
-    }
-    setIsAdModalOpen(true);
-  };
-
-  const handleOpenAdminPortal = () => {
-    if (!isOwnerAdmin(currentUser)) return;
-    setIsAdminPortalOpen(true);
-  };
 
   const [speechSpeed, setSpeechSpeed] = useState<number>(() => {
     try {
@@ -176,12 +149,9 @@ export default function App() {
 
   const [isMissionsModalOpen, setIsMissionsModalOpen] = useState<boolean>(false);
 
-  // Keep Firebase Auth state, server session token, and Firestore ads/progress synchronized
+  // Keep Firebase Auth state, server session token, and Firestore progress synchronized
   useEffect(() => {
     let active = true;
-
-    // Load active public ads from Firestore on startup
-    syncAdsFromFirestore(false).catch(() => {});
 
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       if (!active || !fbUser || !fbUser.email) return;
@@ -241,10 +211,6 @@ export default function App() {
           if (synced.reviewPool) setReviewPool(synced.reviewPool);
           if (synced.dailyMissions) setDailyMissions(synced.dailyMissions);
         }
-
-        if (isOwner) {
-          syncAdsFromFirestore(true).catch(() => {});
-        }
       } catch {
         // Keep existing local session usable if offline
       }
@@ -296,9 +262,8 @@ export default function App() {
       appLang,
       isAuthenticated: Boolean(currentUser),
       activeTab,
-      isPrivateModalOpen: isAdminPortalOpen || isAdModalOpen,
     });
-  }, [appLang, currentUser, activeTab, isAdminPortalOpen, isAdModalOpen]);
+  }, [appLang, currentUser, activeTab]);
 
   useEffect(() => {
     try {
@@ -521,8 +486,6 @@ export default function App() {
         setSpeechSpeed={setSpeechSpeed}
         currentUser={currentUser}
         onLogout={handleLogout}
-        onOpenAdRequestModal={handleOpenAdRequestModal}
-        onOpenAdminPortal={handleOpenAdminPortal}
         onOpenMissions={() => setIsMissionsModalOpen(true)}
         reviewPoolCount={reviewPool.length}
         missionsCompletedCount={dailyMissions.filter((m) => m.completed).length}
@@ -559,13 +522,6 @@ export default function App() {
               completedLessonsCount={completedLessonIds.length}
               totalLessonsCount={LESSONS_DATA.length}
               masteredWordsCount={masteredWordIds.length}
-            />
-
-            {/* Top Hero Sponsor Ad Banner Placement */}
-            <AdBanner
-              placement="hero_top"
-              appLang={appLang}
-              onOpenAdRequestModal={handleOpenAdRequestModal}
             />
 
             {/* Welcome Micro-Banner with Armenian Proverb & Daily Focus */}
@@ -631,7 +587,6 @@ export default function App() {
               onResetProgress={handleResetProgress}
               currentUser={currentUser}
               onLogout={handleLogout}
-              onOpenAdRequestModal={handleOpenAdRequestModal}
               quizStats={quizStats}
               dailyMissions={dailyMissions}
               onOpenMissions={() => setIsMissionsModalOpen(true)}
@@ -691,7 +646,6 @@ export default function App() {
               completedLessonIds={completedLessonIds}
               onToggleComplete={handleToggleLessonComplete}
               onAddXP={handleAddXP}
-              onOpenAdRequestModal={handleOpenAdRequestModal}
             />
           )}
 
@@ -746,7 +700,6 @@ export default function App() {
               speechSpeed={speechSpeed}
               userXP={userXP}
               onAddXP={handleAddXP}
-              onOpenAdRequestModal={handleOpenAdRequestModal}
               onMistake={handleQuizMistake}
               onQuizComplete={handleRecordQuizCompletion}
             />
@@ -777,29 +730,6 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-2 text-slate-500">
-            <button
-              type="button"
-              onClick={() => handleOpenAdRequestModal()}
-              className="hover:text-indigo-600 font-semibold cursor-pointer transition-colors inline-flex items-center gap-1"
-            >
-              <Megaphone className="w-3.5 h-3.5 text-amber-500" />
-              <span>{appLang === 'hy' ? 'Գովազդ մեր մոտ' : 'Advertise with us'}</span>
-            </button>
-            {isOwnerAdmin(currentUser) && (
-              <>
-                <span>•</span>
-                <button
-                  type="button"
-                  onClick={handleOpenAdminPortal}
-                  className="hover:text-purple-600 font-semibold cursor-pointer transition-colors inline-flex items-center gap-1 text-purple-700 font-bold"
-                >
-                  <span>👑</span>
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
-                  <span>{appLang === 'hy' ? 'Ադմին վահանակ (Տեր)' : 'Admin Desk'}</span>
-                </button>
-              </>
-            )}
-            <span>•</span>
             <span>{appLang === 'hy' ? 'Երևանից մինչև Սփյուռք' : 'From Yerevan to Diaspora'}</span>
             <span>•</span>
             <span className="font-semibold text-slate-700">2026</span>
@@ -822,8 +752,6 @@ export default function App() {
         setSpeechSpeed={setSpeechSpeed}
         currentUser={currentUser}
         onLogout={handleLogout}
-        onOpenAdRequestModal={handleOpenAdRequestModal}
-        onOpenAdminPortal={handleOpenAdminPortal}
         onOpenMissions={() => setIsMissionsModalOpen(true)}
         reviewPoolCount={reviewPool.length}
       />
@@ -835,25 +763,6 @@ export default function App() {
         missions={dailyMissions}
         onClaimReward={handleClaimMissionReward}
         appLang={appLang}
-      />
-
-      {/* Professional "Advertise with us" Modal Form */}
-      <AdRequestModal
-        isOpen={isAdModalOpen}
-        onClose={() => setIsAdModalOpen(false)}
-        appLang={appLang}
-        currentUser={currentUser}
-        initialPlacement={adModalInitialPlacement}
-        onOpenAdminPortal={handleOpenAdminPortal}
-      />
-
-      {/* Private Admin Ad Management & Pricing Review Desk */}
-      <AdminAdPortal
-        isOpen={isAdminPortalOpen && isOwnerAdmin(currentUser)}
-        onClose={() => setIsAdminPortalOpen(false)}
-        appLang={appLang}
-        currentUser={currentUser}
-        onAuthUpdated={(updatedUser) => setCurrentUser(updatedUser)}
       />
     </div>
   );

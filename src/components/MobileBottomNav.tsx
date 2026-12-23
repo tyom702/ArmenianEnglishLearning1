@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { AppLanguage, UserProfile } from '../types';
-import { isOwnerAdmin } from '../utils/authStorage';
 import { AppLogoIcon } from './AppLogo';
 import {
   BookOpen,
@@ -18,8 +17,6 @@ import {
   ChevronRight,
   TrendingUp,
   LogOut,
-  Megaphone,
-  ShieldCheck,
 } from 'lucide-react';
 
 interface MobileBottomNavProps {
@@ -36,8 +33,6 @@ interface MobileBottomNavProps {
   setSpeechSpeed: (speed: number) => void;
   currentUser?: UserProfile | null;
   onLogout?: () => void;
-  onOpenAdRequestModal?: () => void;
-  onOpenAdminPortal?: () => void;
   onOpenMissions?: () => void;
   reviewPoolCount?: number;
 }
@@ -56,8 +51,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   setSpeechSpeed,
   currentUser,
   onLogout,
-  onOpenAdRequestModal,
-  onOpenAdminPortal,
   onOpenMissions,
   reviewPoolCount = 0,
 }) => {
@@ -266,48 +259,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   </button>
                 );
               })}
-            </div>
-
-            {/* B2B Advertising & Admin triggers */}
-            <div className={`grid ${onOpenAdminPortal && isOwnerAdmin(currentUser) ? 'grid-cols-2' : 'grid-cols-1'} gap-2 pt-1`}>
-              {onOpenAdRequestModal && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowMoreMenu(false);
-                    onOpenAdRequestModal();
-                  }}
-                  className="p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-left cursor-pointer transition-colors"
-                >
-                  <div className="flex items-center gap-1.5 text-xs font-bold mb-0.5">
-                    <Megaphone className="w-3.5 h-3.5 text-amber-600" />
-                    <span>{appLang === 'hy' ? 'Գովազդ մեր մոտ' : 'Advertise'}</span>
-                  </div>
-                  <p className="text-[10px] text-amber-800 line-clamp-1">
-                    {appLang === 'hy' ? 'Ներկայացնել հայտ' : 'Partner with us'}
-                  </p>
-                </button>
-              )}
-
-              {onOpenAdminPortal && isOwnerAdmin(currentUser) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowMoreMenu(false);
-                    onOpenAdminPortal();
-                  }}
-                  className="p-2.5 rounded-2xl bg-linear-to-r from-purple-700 to-indigo-700 hover:from-purple-800 hover:to-indigo-800 text-white text-left cursor-pointer transition-all shadow-xs"
-                >
-                  <div className="flex items-center gap-1.5 text-xs font-bold mb-0.5">
-                    <span>👑</span>
-                    <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                    <span>{appLang === 'hy' ? 'Ադմին (Տեր)' : 'Admin Desk'}</span>
-                  </div>
-                  <p className="text-[10px] text-purple-200 line-clamp-1">
-                    {appLang === 'hy' ? 'Կայքի կառավարում' : 'Owner Super Admin'}
-                  </p>
-                </button>
-              )}
             </div>
 
             {/* Student account bar & Log Out */}

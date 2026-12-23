@@ -12,7 +12,6 @@ import {
 import { isOwnerAdmin } from '../utils/authStorage';
 import { calculateAccuracy, getWeeklyActivity } from '../utils/gamification';
 import { AppLogoIcon } from './AppLogo';
-import { AdBanner } from './AdBanner';
 import {
   Trophy,
   Zap,
@@ -50,7 +49,6 @@ interface StudentDashboardProps {
   onResetProgress?: () => void;
   currentUser?: UserProfile | null;
   onLogout?: () => void;
-  onOpenAdRequestModal?: () => void;
   quizStats?: QuizStats;
   dailyMissions?: DailyMission[];
   onOpenMissions?: () => void;
@@ -150,7 +148,6 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   onResetProgress,
   currentUser,
   onLogout,
-  onOpenAdRequestModal,
   quizStats,
   dailyMissions = [],
   onOpenMissions,
@@ -460,13 +457,6 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Featured Educational Sponsor Ad Banner in Student Dashboard */}
-      <AdBanner
-        placement="sidebar_dashboard"
-        appLang={appLang}
-        onOpenAdRequestModal={onOpenAdRequestModal}
-      />
 
       {/* ========================================================================= */}
       {/* 2. CORE FOUR STATS CARDS                                                  */}

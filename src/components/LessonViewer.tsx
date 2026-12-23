@@ -3,7 +3,6 @@ import { LessonSection, AppLanguage, CEFRLevel } from '../types';
 import { AudioButton } from './AudioButton';
 import { GrammarLessonCard, DEFAULT_GRAMMAR_FORMULAS } from './GrammarLessonCard';
 import { AppLogoIcon } from './AppLogo';
-import { AdBanner } from './AdBanner';
 import {
   CheckCircle2,
   AlertCircle,
@@ -25,7 +24,6 @@ interface LessonViewerProps {
   completedLessonIds: string[];
   onToggleComplete: (id: string) => void;
   onAddXP?: (points: number) => void;
-  onOpenAdRequestModal?: () => void;
 }
 
 interface LevelMeta {
@@ -109,7 +107,6 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
   completedLessonIds,
   onToggleComplete,
   onAddXP,
-  onOpenAdRequestModal,
 }) => {
   const [selectedLevelFilter, setSelectedLevelFilter] = useState<'ALL' | CEFRLevel>('ALL');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<'ALL' | 'grammar' | 'pronunciation'>('ALL');
@@ -894,15 +891,6 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
               </div>
             );
           })}
-        </div>
-
-        {/* Sponsor Partner Banner at the bottom of lesson list */}
-        <div className="pt-4">
-          <AdBanner
-            placement="lesson_footer"
-            appLang={appLang}
-            onOpenAdRequestModal={onOpenAdRequestModal}
-          />
         </div>
       </div>
     </div>

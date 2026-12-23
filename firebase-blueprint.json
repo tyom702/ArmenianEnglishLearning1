@@ -97,114 +97,6 @@
         }
       },
       "required": ["streakCount", "userXP"]
-    },
-    "AdRequest": {
-      "title": "AdRequest",
-      "description": "Partner or sponsor advertising inquiry and review status",
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique ad inquiry ID",
-          "pattern": "^[a-zA-Z0-9_\\-]+$",
-          "maxLength": 128
-        },
-        "businessName": {
-          "type": "string",
-          "description": "Business or sponsor name",
-          "maxLength": 120
-        },
-        "contactEmail": {
-          "type": "string",
-          "description": "Contact email of sponsor",
-          "maxLength": 120
-        },
-        "contactPhone": {
-          "type": "string",
-          "description": "Optional phone number",
-          "maxLength": 40
-        },
-        "headline": {
-          "type": "string",
-          "description": "Ad title/headline",
-          "maxLength": 140
-        },
-        "adText": {
-          "type": "string",
-          "description": "Ad descriptive copy",
-          "maxLength": 500
-        },
-        "callToAction": {
-          "type": "string",
-          "description": "Button CTA text",
-          "maxLength": 50
-        },
-        "targetUrl": {
-          "type": "string",
-          "description": "Destination URL",
-          "maxLength": 500
-        },
-        "imageUrl": {
-          "type": "string",
-          "description": "Image/logo URL",
-          "maxLength": 500
-        },
-        "placement": {
-          "type": "string",
-          "description": "Ad slot placement",
-          "enum": ["hero_top", "sidebar_dashboard", "lesson_footer", "quiz_finish"]
-        },
-        "duration": {
-          "type": "string",
-          "description": "Requested runtime duration",
-          "enum": ["7_days", "14_days", "30_days", "90_days"]
-        },
-        "status": {
-          "type": "string",
-          "description": "Review and display status",
-          "enum": ["pending_review", "approved", "active", "rejected"]
-        },
-        "price": {
-          "type": "number",
-          "description": "Pricing in AMD or USD"
-        },
-        "currency": {
-          "type": "string",
-          "description": "Currency code (AMD, USD, EUR)",
-          "maxLength": 10
-        },
-        "adminNotes": {
-          "type": "string",
-          "description": "Notes from the administrator",
-          "maxLength": 500
-        },
-        "submittedAt": {
-          "type": "string",
-          "description": "ISO timestamp of submission",
-          "maxLength": 64
-        },
-        "reviewedAt": {
-          "type": "string",
-          "description": "ISO timestamp of admin review",
-          "maxLength": 64
-        },
-        "paidAt": {
-          "type": "string",
-          "description": "ISO timestamp of payment confirmation",
-          "maxLength": 64
-        },
-        "expiresAt": {
-          "type": "string",
-          "description": "ISO timestamp of ad expiration",
-          "maxLength": 64
-        },
-        "submitterUserId": {
-          "type": "string",
-          "description": "User ID of the submitter",
-          "maxLength": 128
-        }
-      },
-      "required": ["id", "businessName", "contactEmail", "headline", "adText", "placement", "duration", "status", "submittedAt"]
     }
   },
   "firestore": {
@@ -215,10 +107,6 @@
     "/users/{userId}/progress/{progressDoc}": {
       "schema": "UserProgress",
       "description": "Student gamification and lesson progress"
-    },
-    "/adRequests/{adId}": {
-      "schema": "AdRequest",
-      "description": "Sponsor ad submissions reviewed by super admin"
     }
   }
 }

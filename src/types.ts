@@ -237,30 +237,3 @@ export interface UserProgressData {
   reviewPool?: ReviewItem[];
   weeklyActivity?: WeeklyDayActivity[];
 }
-
-export type AdPlacement = 'hero_top' | 'sidebar_dashboard' | 'lesson_footer' | 'quiz_finish';
-export type AdDuration = '7_days' | '14_days' | '30_days' | '90_days';
-export type AdStatus = 'pending_review' | 'approved' | 'active' | 'rejected';
-
-export interface AdRequest {
-  id: string;
-  businessName: string;
-  contactEmail: string;
-  contactPhone?: string;
-  headline: string;
-  adText: string;
-  callToAction: string;
-  targetUrl: string;
-  imageUrl: string;
-  placement: AdPlacement;
-  duration: AdDuration;
-  status: AdStatus;
-  price?: number | null;
-  currency?: string;
-  adminNotes?: string;
-  submittedAt: string;
-  reviewedAt?: string;
-  paidAt?: string;
-  expiresAt?: string;
-  submitterUserId?: string;
-}

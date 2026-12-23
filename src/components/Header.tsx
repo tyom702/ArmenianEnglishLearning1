@@ -1,7 +1,23 @@
 import React from 'react';
 import { AppLanguage, UserProfile } from '../types';
-import { isOwnerAdmin } from '../utils/authStorage';
-import { Flame, BookOpen, Sparkles, SlidersHorizontal, Globe, Zap, LogOut, Megaphone, ShieldCheck, Target, RotateCcw, Trophy, Headphones } from 'lucide-react';
+import {
+  Flame,
+  BookOpen,
+  BookMarked,
+  Sparkles,
+  SlidersHorizontal,
+  Globe,
+  Zap,
+  LogOut,
+  Target,
+  RotateCcw,
+  Trophy,
+  Headphones,
+  LayoutDashboard,
+  AlertTriangle,
+  Puzzle,
+  MessageSquare,
+} from 'lucide-react';
 import { AppLogo } from './AppLogo';
 
 interface HeaderProps {
@@ -16,8 +32,6 @@ interface HeaderProps {
   setSpeechSpeed: (speed: number) => void;
   currentUser?: UserProfile | null;
   onLogout?: () => void;
-  onOpenAdRequestModal?: () => void;
-  onOpenAdminPortal?: () => void;
   onOpenMissions?: () => void;
   reviewPoolCount?: number;
   missionsCompletedCount?: number;
@@ -35,8 +49,6 @@ export const Header: React.FC<HeaderProps> = ({
   setSpeechSpeed,
   currentUser,
   onLogout,
-  onOpenAdRequestModal,
-  onOpenAdminPortal,
   onOpenMissions,
   reviewPoolCount = 0,
   missionsCompletedCount = 0,
@@ -46,68 +58,79 @@ export const Header: React.FC<HeaderProps> = ({
       id: 'dashboard',
       labelHy: 'Վահանակ',
       labelEn: 'Dashboard',
-      icon: '📊',
+      Icon: LayoutDashboard,
+      iconTone: 'bg-indigo-50 text-indigo-600 ring-indigo-200/70 group-hover:bg-indigo-100',
     },
     {
       id: 'lessons',
       labelHy: 'Դասեր',
       labelEn: 'Lessons',
-      icon: '📚',
+      Icon: BookOpen,
+      iconTone: 'bg-blue-50 text-blue-600 ring-blue-200/70 group-hover:bg-blue-100',
     },
     {
       id: 'library',
       labelHy: 'Բառարան',
       labelEn: 'Library',
-      icon: '📖',
+      Icon: BookMarked,
+      iconTone: 'bg-violet-50 text-violet-600 ring-violet-200/70 group-hover:bg-violet-100',
     },
     {
       id: 'listen-speak',
       labelHy: 'Լսել & Խոսել',
       labelEn: 'Listen & Speak',
-      icon: '🎧',
+      Icon: Headphones,
+      iconTone: 'bg-sky-50 text-sky-600 ring-sky-200/70 group-hover:bg-sky-100',
     },
     {
       id: 'quiz',
       labelHy: 'Թեստ',
       labelEn: 'Quiz',
-      icon: '🎯',
+      Icon: Target,
+      iconTone: 'bg-indigo-50 text-indigo-600 ring-indigo-200/70 group-hover:bg-indigo-100',
     },
     {
       id: 'review',
       labelHy: 'Կրկնություն',
       labelEn: 'Review',
-      icon: '🔄',
+      Icon: RotateCcw,
+      iconTone: 'bg-rose-50 text-rose-600 ring-rose-200/70 group-hover:bg-rose-100',
       badge: reviewPoolCount > 0 ? reviewPoolCount : undefined,
     },
     {
       id: 'leaderboard',
       labelHy: 'Առաջատարներ',
       labelEn: 'Leaderboard',
-      icon: '🏆',
+      Icon: Trophy,
+      iconTone: 'bg-amber-50 text-amber-600 ring-amber-200/70 group-hover:bg-amber-100',
     },
     {
       id: 'false-friends',
       labelHy: 'Թակարդ բառեր',
       labelEn: 'False Friends',
-      icon: '⚠️',
+      Icon: AlertTriangle,
+      iconTone: 'bg-amber-50 text-amber-600 ring-amber-200/70 group-hover:bg-amber-100',
     },
     {
       id: 'sentence-builder',
       labelHy: 'Կառուցիչ',
       labelEn: 'Builder',
-      icon: '🧩',
+      Icon: Puzzle,
+      iconTone: 'bg-blue-50 text-blue-600 ring-blue-200/70 group-hover:bg-blue-100',
     },
     {
       id: 'dialogues',
       labelHy: 'Երկխոսություն',
       labelEn: 'Dialogues',
-      icon: '💬',
+      Icon: MessageSquare,
+      iconTone: 'bg-sky-50 text-sky-600 ring-sky-200/70 group-hover:bg-sky-100',
     },
     {
       id: 'idioms',
       labelHy: 'Իդիոմներ',
       labelEn: 'Idioms',
-      icon: '✨',
+      Icon: Sparkles,
+      iconTone: 'bg-violet-50 text-violet-600 ring-violet-200/70 group-hover:bg-violet-100',
     },
   ];
 
@@ -227,34 +250,6 @@ export const Header: React.FC<HeaderProps> = ({
             <Globe className="w-3.5 h-3.5 text-blue-600" />
             <span>{appLang === 'hy' ? 'ՀԱՅ' : 'ENG'}</span>
           </button>
-
-          {/* Advertise With Us CTA Button */}
-          {onOpenAdRequestModal && (
-            <button
-              type="button"
-              onClick={() => onOpenAdRequestModal()}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-950 font-extrabold border border-amber-200/90 cursor-pointer transition-all text-xs shadow-2xs hover:shadow-xs"
-              title={appLang === 'hy' ? 'Գովազդ մեր մոտ' : 'Advertise with us'}
-            >
-              <Megaphone className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span className="hidden sm:inline">{appLang === 'hy' ? 'Գովազդ մեր մոտ' : 'Advertise with us'}</span>
-              <span className="sm:hidden">{appLang === 'hy' ? 'Գովազդ' : 'Ads'}</span>
-            </button>
-          )}
-
-          {/* Admin Ad Portal Trigger: STRICTLY RESTRICTED TO OWNER SUPER ADMIN ONLY */}
-          {onOpenAdminPortal && isOwnerAdmin(currentUser) && (
-            <button
-              type="button"
-              onClick={onOpenAdminPortal}
-              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg bg-linear-to-r from-purple-700 to-indigo-700 hover:from-purple-800 hover:to-indigo-800 text-white font-extrabold border border-purple-500/40 text-xs cursor-pointer shadow-xs transition-all active:scale-95"
-              title={appLang === 'hy' ? 'Կայքի տիրոջ ադմին վահանակ' : 'Owner Super Admin Desk'}
-            >
-              <span>👑</span>
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-              <span className="hidden md:inline">{appLang === 'hy' ? 'Ադմին (Տեր)' : 'Admin Desk'}</span>
-            </button>
-          )}
         </div>
       </div>
 
@@ -268,24 +263,50 @@ export const Header: React.FC<HeaderProps> = ({
         />
 
         {/* Tabs (Hidden on mobile; handled natively by MobileBottomNav) */}
-        <nav className="hidden md:flex flex-wrap items-center gap-1 min-w-0">
+        <nav
+          aria-label={appLang === 'hy' ? 'Հիմնական նավիգացիա' : 'Main Navigation'}
+          className="hidden md:flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-linear-to-b from-slate-50/95 to-indigo-50/45 border border-slate-200/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(15,23,42,0.03)] min-w-0"
+        >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
+            const Icon = tab.Icon;
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-xl text-xs lg:text-sm font-semibold transition-all duration-150 cursor-pointer ${
+                aria-current={isActive ? 'page' : undefined}
+                className={`group relative overflow-hidden inline-flex items-center gap-2 h-9 px-2.5 lg:px-3 rounded-xl border text-[12px] lg:text-[13px] font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:ring-offset-1 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 ${
                   isActive
-                    ? 'bg-linear-to-r from-blue-600 to-indigo-600 text-white shadow-sm shadow-indigo-500/25'
-                    : 'text-slate-600 hover:text-indigo-900 hover:bg-indigo-50/70'
+                    ? 'bg-linear-to-r from-blue-600 via-indigo-600 to-violet-600 text-white border-indigo-400/50 shadow-[0_6px_18px_-5px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.28)]'
+                    : 'bg-linear-to-b from-white to-slate-50/90 text-slate-700 border-slate-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] hover:from-white hover:to-indigo-50/85 hover:text-indigo-900 hover:border-indigo-300/90 hover:-translate-y-0.5 hover:shadow-[0_6px_16px_-6px_rgba(79,70,229,0.26),0_1px_2px_rgba(15,23,42,0.05)]'
                 }`}
               >
-                <span>{tab.icon}</span>
-                <span>{appLang === 'hy' ? tab.labelHy : tab.labelEn}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/18 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-200"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`relative z-10 w-[22px] h-[22px] rounded-lg inline-flex items-center justify-center shrink-0 ring-1 ring-inset transition-transform duration-200 ease-out group-hover:scale-105 ${
+                    isActive
+                      ? 'bg-white/20 text-white ring-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                      : tab.iconTone
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 stroke-[2.15]" />
+                </span>
+                <span className="relative z-10">{appLang === 'hy' ? tab.labelHy : tab.labelEn}</span>
                 {tab.badge !== undefined && (
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-black bg-rose-500 text-white animate-pulse">
+                  <span
+                    className={`relative z-10 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full text-[10px] font-bold leading-none tabular-nums ${
+                      isActive
+                        ? 'bg-white text-indigo-700 shadow-2xs'
+                        : 'bg-linear-to-r from-rose-500 to-rose-600 text-white shadow-2xs'
+                    }`}
+                  >
                     {tab.badge}
                   </span>
                 )}
